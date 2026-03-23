@@ -489,14 +489,15 @@ def _fetch_episodes_for_podcast_standalone(conn, podcast):
 
 
 # ---------------------------------------------------------------------------
-# Main
+# Startup
 # ---------------------------------------------------------------------------
 
+# Always initialize DB and scheduler (works with gunicorn and direct run)
+init_db()
+
+scheduler = BackgroundScheduler()
+scheduler.add_job(daily_digest_job, "cron", hour=6, minute=0)  # Run daily at 6 AM
+scheduler.start()
+
 if __name__ == "__main__":
-    init_db()
-
-    scheduler = BackgroundScheduler()
-    scheduler.add_job(daily_digest_job, "cron", hour=6, minute=0)  # Run daily at 6 AM
-    scheduler.start()
-
     app.run(debug=True, port=5000)
