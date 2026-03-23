@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PodBrief - Your Daily Podcast Summary</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar">
+            <div class="logo">
+                <h1>PodBrief</h1>
+                <p class="tagline">Your daily podcast digest</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-view="digest">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    Daily Digest
+                </a></li>
+                <li><a href="#" class="nav-link" data-view="discover">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    Discover
+                </a></li>
+                <li><a href="#" class="nav-link" data-view="subscriptions">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    My Podcasts
+                </a></li>
+                <li><a href="#" class="nav-link" data-view="episodes">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    Episodes
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="content">
+            <!-- Daily Digest View -->
+            <section id="view-digest" class="view active">
+                <div class="view-header">
+                    <h2>Daily Digest</h2>
+                    <p>Your personalized podcast briefing</p>
+                </div>
+                <div class="digest-controls">
+                    <button id="btn-generate-digest" class="btn btn-primary" onclick="generateDigest()">
+                        Generate Today's Digest
+                    </button>
+                    <button id="btn-play-digest" class="btn btn-accent" onclick="playDigest()" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Listen to Digest
+                    </button>
+                    <button id="btn-stop-digest" class="btn btn-secondary" onclick="stopSpeech()" style="display:none">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        Pause
+                    </button>
+                </div>
+                <div id="digest-content" class="digest-card">
+                    <p class="empty-state">No digest yet. Subscribe to some podcasts, summarize their episodes, then generate your daily digest!</p>
+                </div>
+                <div id="tts-controls" style="display:none">
+                    <label for="tts-voice">Voice:</label>
+                    <select id="tts-voice"></select>
+                    <label for="tts-rate">Speed:</label>
+                    <input type="range" id="tts-rate" min="0.5" max="2" step="0.1" value="1">
+                    <span id="tts-rate-label">1x</span>
+                </div>
+            </section>
+
+            <!-- Discover View -->
+            <section id="view-discover" class="view">
+                <div class="view-header">
+                    <h2>Discover Podcasts</h2>
+                    <p>Search and subscribe to your favorite shows</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search for podcasts..." autocomplete="off">
+                    <button class="btn btn-primary" onclick="searchPodcasts()">Search</button>
+                </div>
+                <div id="search-results" class="podcast-grid"></div>
+            </section>
+
+            <!-- Subscriptions View -->
+            <section id="view-subscriptions" class="view">
+                <div class="view-header">
+                    <h2>My Podcasts</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="refreshEpisodes()">
+                            Refresh Episodes
+                        </button>
+                    </div>
+                </div>
+                <div id="subscriptions-list" class="podcast-grid"></div>
+            </section>
+
+            <!-- Episodes View -->
+            <section id="view-episodes" class="view">
+                <div class="view-header">
+                    <h2>Episodes</h2>
+                    <p id="episodes-subtitle">Recent episodes from your subscriptions</p>
+                </div>
+                <div id="episodes-list" class="episodes-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
